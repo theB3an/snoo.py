@@ -11,16 +11,23 @@ class Logger:
             os.makedirs(self.path)
 
         self.verbose = verbose
+        self.file = None
+        self.filename = None
 
         print(f"\n[+] Output Directory: {self.path}")
 
     def open(self, file):
-        self.file = open(os.path.join(self.path, file), "w+")
+        self.filename = os.path.join(self.path, file)
 
     def log(self, message):
-        self.file.write(message + "\n")
+        if self.file is None and self.filename is not None:
+            self.file = open(self.filename, "w+")
+        if self.file is not None:
+            self.file.write(message + "\n")
         if self.verbose:
             print(f"[INFO] {message}")
 
     def close(self):
-        self.file.close()
+        if self.file is not None:
+            self.file.close()
+            self.file = None
