@@ -1,5 +1,5 @@
 def get_password_policy(ldap_connection, logger, debug):
-    logger.open("passwordpolicy.txt")
+    logger.open("password_policy.txt")
     try:
         resp = ldap_connection.search(searchFilter="(objectClass=domainDNS)", attributes=['minPwdLength','pwdProperties', 'lockoutThreshold', 'lockoutDuration', 'pwdHistoryLength'])
 

@@ -1,7 +1,7 @@
 from impacket.ldap import ldap
 
 def get_all_users(ldap_connection, logger, debug):
-    logger.open("AllUsers.txt")
+    logger.open("all_users.txt")
     try:
         pager = ldap.SimplePagedResultsControl(size=100)
         resp = ldap_connection.search(searchFilter="(&(objectCategory=user)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))", attributes=['sAMAccountName'], searchControls=[pager])

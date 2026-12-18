@@ -1,5 +1,5 @@
 def get_asrep_roast(ldap_connection, logger, debug):
-    logger.open("ASRepRoastable.txt")
+    logger.open("asreproastable.txt")
     try:
         resp = ldap_connection.search(searchFilter="(userAccountControl:1.2.840.113556.1.4.803:=4194304)", attributes=['sAMAccountName'])
         count = 0

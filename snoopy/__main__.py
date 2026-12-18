@@ -11,7 +11,7 @@ def main():
     Snoopy.run()
 
 def parse_arguments():
-    parser = argparse.ArgumentParser(description="Query LDAP for msDS-MachineAccountQuota and users with SPNs configured.")
+    parser = argparse.ArgumentParser(description="Gather common Active Directory information via LDAP for penetration testing and reporting.")
     parser.add_argument("-dc", "--domain-controller", required=True, help="Domain controller address (e.g. DC1, DC1.contoso.local)")
     parser.add_argument("-u", "--username", required=True, help="Username for LDAP authentication (e.g. jhammond, jhammond@contoso.local)")
     parser.add_argument("-p", "--password", required=True, help="Password for the specified user")

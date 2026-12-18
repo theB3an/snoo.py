@@ -1,5 +1,5 @@
 def get_users_with_spns(ldap_connection, logger, debug):
-    logger.open("SPNs.txt")
+    logger.open("sps.txt")
     try:
         resp = ldap_connection.search(searchFilter="(&(objectCategory=person)(servicePrincipalName=*))", attributes=['sAMAccountName', 'servicePrincipalName', 'memberOf'])
         count = 0
